@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSS AGS Coğrafya – Uygulamayı İndir</title>
+<meta name="description" content="KPSS ve AGS coğrafyasının bütün konuları tek uygulamada. App Store ve Google Play'den indir.">
+<link rel="icon" href="/ortak/simge.png">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff; text-align: center;
+    background: radial-gradient(120% 90% at 80% 10%, #3b82f6 0%, #1d4ed8 38%, #1e3a8a 75%, #172554 100%) fixed;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 40px 20px;
+  }
+  .simge { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  h1 { font-size: 2.3rem; margin: 22px 0 6px; letter-spacing: -.01em; text-shadow: 0 4px 16px rgba(0,0,0,.3); }
+  .alt { font-size: 1.15rem; margin: 0 0 30px; color: #fef08a; font-weight: 600; }
+  .rozetler { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  .rozetler a { display: block; line-height: 0; }
+  .rozetler img { height: 60px; width: auto; }
+  .yakinda { margin: 14px 0 0; font-size: .95rem; color: #dbeafe; }
+  .qr { margin-top: 34px; display: flex; gap: 22px; align-items: center; justify-content: center; }
+  .qr img { width: 170px; height: 170px; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.3); }
+  .qr p { margin: 0; max-width: 240px; text-align: left; font-size: 1.05rem; line-height: 1.45; }
+  .qr b { color: #fef08a; }
+  footer { margin-top: 44px; font-size: .9rem; color: #bfdbfe; }
+  footer a { color: #fff; }
+  /* telefondan girene QR gösterilmez: düğmeler yeter */
+  @media (max-width: 700px), (pointer: coarse) { .qr { display: none; } h1 { font-size: 1.9rem; } }
+</style>
+</head>
+<body>
+  <img class="simge" src="/ortak/simge.png" alt="KPSS AGS Coğrafya simgesi">
+  <h1>KPSS AGS Coğrafya</h1>
+  <p class="alt">KPSS ve AGS coğrafyasının bütün konuları tek uygulamada.</p>
+
+  <div class="rozetler">
+    <a id="appstore" href="https://apps.apple.com/tr/app/id6843661832"><img src="/ortak/app_store.png" alt="App Store'dan indirin"></a>
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.kpssagscografya.app"><img src="/ortak/google_play.png" alt="Google Play'den indirin"></a>
+  </div>
+  <p class="yakinda" id="yakinda" hidden>iPhone sürümü çok yakında App Store'da.</p>
+
+  <div class="qr">
+    <img src="/ortak/qr_sayfa.svg" alt="Uygulama bağlantısının QR kodu">
+    <p><b>Telefonunun kamerasıyla okut.</b><br>iPhone'da App Store, Android'de Google Play kendiliğinden açılır.</p>
+  </div>
+
+  <footer>
+    <a href="https://chrisxyito11.github.io/kpss-cografya-gizlilik/">Gizlilik politikası</a> ·
+    <a href="mailto:kpssagscografya@gmail.com">kpssagscografya@gmail.com</a>
+  </footer>
+
+<script>
+  // App Store onayı gelince true yapılır (o zamana kadar iPhone düğmesi gizli, "yakında" yazısı görünür).
+  var APP_STORE_HAZIR = false;
+  // nereden gelindiği (?k=yt_pc gibi) Google Play bağlantısına iz olarak eklenir -> Play Console'da görünür
+  var k = (new URLSearchParams(location.search).get('k') || 'site').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'site';
+  document.getElementById('play').href = 'https://play.google.com/store/apps/details?id=com.kpssagscografya.app&referrer=' +
+    encodeURIComponent('utm_source=' + k + '&utm_medium=web&utm_campaign=indir');
+  if (!APP_STORE_HAZIR) {
+    document.getElementById('appstore').hidden = true;
+    document.getElementById('appstore').style.display = 'none';
+    document.getElementById('yakinda').hidden = false;
+  }
+</script>
+</body>
+</html>

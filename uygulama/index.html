@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSS AGS Coğrafya</title>
+<link rel="icon" href="/ortak/simge.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; text-align: center; padding: 30px 20px;
+         background: radial-gradient(120% 90% at 80% 10%, #3b82f6 0%, #1d4ed8 38%, #1e3a8a 75%, #172554 100%) fixed; box-sizing: border-box; }
+  img.simge { width: 110px; height: 110px; border-radius: 26px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  h1 { font-size: 1.8rem; margin: 18px 0 20px; }
+  .rozetler { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .rozetler img { height: 54px; width: auto; }
+  p { color: #dbeafe; }
+</style>
+</head>
+<body>
+  <!-- QR kodu ve Instagram biyografisi buraya gelir: iPhone -> App Store, Android -> Google Play, diğerleri -> indirme sayfası.
+       Google reklamının tıklama adresi BU SAYFA DEĞİL (/indir/), reklam adresinde kendiliğinden yönlendirme yok. -->
+  <img class="simge" src="/ortak/simge.png" alt="KPSS AGS Coğrafya simgesi">
+  <h1>KPSS AGS Coğrafya</h1>
+  <p id="durum">Uygulama mağazası açılıyor…</p>
+  <div class="rozetler">
+    <a id="appstore" href="https://apps.apple.com/tr/app/id6843661832"><img src="/ortak/app_store.png" alt="App Store'dan indirin"></a>
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.kpssagscografya.app"><img src="/ortak/google_play.png" alt="Google Play'den indirin"></a>
+  </div>
+<script>
+  var APP_STORE_HAZIR = false;   // App Store onayı gelince true
+  var APP_STORE = 'https://apps.apple.com/tr/app/id6843661832';
+  var k = (new URLSearchParams(location.search).get('k') || 'baglanti').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'baglanti';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.kpssagscografya.app&referrer=' +
+             encodeURIComponent('utm_source=' + k + '&utm_medium=yonlendirme&utm_campaign=uygulama');
+  document.getElementById('play').href = PLAY;
+  if (!APP_STORE_HAZIR) { document.getElementById('appstore').style.display = 'none'; }
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (android) {
+    location.replace(PLAY);
+  } else if (ios) {
+    if (APP_STORE_HAZIR) { location.replace(APP_STORE); }
+    else { document.getElementById('durum').textContent = 'iPhone sürümü çok yakında App Store\'da.'; }
+  } else {
+    location.replace('/indir/?k=' + k);
+  }
+</script>
+</body>
+</html>
