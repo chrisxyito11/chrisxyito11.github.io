@@ -38,8 +38,10 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
   if (android) {
+    document.getElementById('appstore').style.display = 'none';
     location.replace(PLAY);
   } else if (ios) {
+    document.getElementById('play').style.display = 'none';
     if (APP_STORE_HAZIR) { location.replace(APP_STORE); }
     else { document.getElementById('durum').textContent = 'iPhone sürümü çok yakında App Store\'da.'; }
   } else {

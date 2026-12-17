@@ -61,11 +61,16 @@
   var k = (new URLSearchParams(location.search).get('k') || 'site').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'site';
   document.getElementById('play').href = 'https://play.google.com/store/apps/details?id=com.kpssagscografya.app&referrer=' +
     encodeURIComponent('utm_source=' + k + '&utm_medium=web&utm_campaign=indir');
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
   if (!APP_STORE_HAZIR) {
-    document.getElementById('appstore').hidden = true;
     document.getElementById('appstore').style.display = 'none';
-    document.getElementById('yakinda').hidden = false;
+    if (!android) { document.getElementById('yakinda').hidden = false; }
   }
+  // telefondan girene yalnız kendi mağazası gösterilir
+  if (ios) { document.getElementById('play').style.display = 'none'; }
+  if (android) { document.getElementById('appstore').style.display = 'none'; }
 </script>
 </body>
 </html>
