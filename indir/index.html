@@ -56,7 +56,7 @@
 
 <script>
   // App Store onayı gelince true yapılır (o zamana kadar iPhone düğmesi gizli, "yakında" yazısı görünür).
-  var APP_STORE_HAZIR = false;
+  var APP_STORE_HAZIR = true;
   // nereden gelindiği (?k=yt_pc gibi) Google Play bağlantısına iz olarak eklenir -> Play Console'da görünür
   var k = (new URLSearchParams(location.search).get('k') || 'site').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'site';
   document.getElementById('play').href = 'https://play.google.com/store/apps/details?id=com.kpssagscografya.app&referrer=' +
